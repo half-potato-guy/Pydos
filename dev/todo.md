@@ -8,6 +8,7 @@
 - [x] Set up GitHub repo, `.gitignore`, and MIT `LICENSE`
 - [x] Create base folder structure (`utils/`, `commands/`, `games/`)
 - [x] Build animated boot screen in `utils/ui.py`
+- [x] `cls` -- Clear terminal screen
 
 ---
 
@@ -23,7 +24,6 @@
 ### Core DOS Commands (`commands/`)
 - [ ] `help` -- List all built-in commands and games
 - [ ] `ver` -- Display PyDOS version and credits
-- [ ] `cls` -- Clear terminal screen
 - [ ] `dir` -- Retro DOS-style directory listing (file sizes, dates, `<DIR>` tags)
 - [ ] `sysinfo` -- Show iSH system stats (uptime, Python version, memory)
 

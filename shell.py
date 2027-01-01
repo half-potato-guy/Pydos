@@ -1,8 +1,10 @@
 import os
 import shlex
 import subprocess
+import sys
 
 from cmd import fileops, sysinfo
+from games import launcher
 # from games import 
 
 COMMANDS = {
@@ -10,6 +12,7 @@ COMMANDS = {
     "ver": sysinfo.show_version,
     "cls": fileops.clear,
     "dir": fileops.list_dir,
+    "games": launcher.open_menu,
 }
 
 def start_shell():
@@ -24,15 +27,17 @@ def start_shell():
 
             args = shlex.split(raw_input)
             cmd = args[0].lower()
-            cmd_args = args[1:]  # Any extra words typed after the command
-
+            cmd_args = args[1:]
 
             if cmd == "exit":
                 print("Shutting down PyDOS...")
                 break
             elif cmd == "quit":
-                print("Shutting down Pydos...")
-                break 
+                print("Shutting down PyDOS...")
+                break
+            elif cmd in ("reboot", "restart", "reset"):
+                print("Rebooting PyDOS...")
+                os.execv(sys.executable, [sys.executable] + sys.argv)
             elif cmd == "cd":
                 target = cmd_args[0] if cmd_args else os.path.expanduser("~")
                 os.chdir(target)
@@ -44,8 +49,8 @@ def start_shell():
                 subprocess.run(args)
 
         except FileNotFoundError:
-            print(f"Bad command or file name: '{cmd}'")
+            print(f"Bad command or file name: '{cmd}' :(")
         except Exception as e:
-            print(f"System error: {e}")
+            print(f"System error: {e} :P")
         except KeyboardInterrupt:
             print()

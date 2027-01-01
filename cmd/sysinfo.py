@@ -3,10 +3,10 @@ import platform
 from datetime import datetime
 
 
-def show_ver(args):
-    """PyDOS VER command."""
+def show_version(args):
+    """PyDOS VERSION command."""
     print("\nPyDOS v1.00?,?\n")
-
+            
 
 def show_date(args):
     """PyDOS DATE command."""
