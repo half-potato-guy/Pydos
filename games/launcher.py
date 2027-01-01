@@ -1,7 +1,8 @@
 from games import minesweeper
-
+from games import tetris
 GAME_MENU = {
     "mines" : ("Minesweeper", "Classic 8x8 grid stragy-luck game", minesweeper.play),
+    "tetris" : ("Tetris", "made to look similar to on Electronika 60", tetris.main),
     # add more games like:
     # "key" : ("display name", "description", command)
 }
