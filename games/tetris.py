@@ -1,13 +1,13 @@
 import random
 import time
 import curses
-from utils.ui import clear_screen
+
 width = 10
 height = 20
 FILLED = "filled"
 EMPTY = 0
 
-# Tetrominoes defined as (x, y) coordinate offsets
+# Tetrominoes are four squares, hence '_tetr_is' as in tetra--greek for four
 I = [(0, 1), (1, 1), (2, 1), (3, 1)]
 O = [(1, 0), (2, 0), (1, 1), (2, 1)]
 T = [(1, 0), (0, 1), (1, 1), (2, 1)]
@@ -43,7 +43,8 @@ def init():
     game_over = False
     return grid, active_piece, piece_x, piece_y, game_over
 
-def main(stdscr):
+def _game_loop(stdscr):
+
     curses.curs_set(0)
     stdscr.nodelay(True)
     stdscr.timeout(50)
@@ -52,7 +53,7 @@ def main(stdscr):
     last_drop = time.time()
 
     while not game_over:
-        # RENDER like Electronika 60 ASCII
+        # 1. RENDER like Electronika 60 ASCII
         temp_grid = [row[:] for row in grid]
         for x, y in active_piece:
             if 0 <= piece_y + y < height and 0 <= piece_x + x < width:
@@ -110,5 +111,8 @@ def main(stdscr):
     stdscr.addstr(height + 5, 0, "GAME OVER! Press any key to exit.")
     stdscr.getch()
 
+def main():
+    curses.wrapper(_game_loop)
+
 if __name__ == "__main__":
-    curses.wrapper(main)
+    main()
